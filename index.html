@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Tidal – Daily habits and goals, made simple</title>
-<meta name="claude:search" content="Landing page for Tidal, a minimal daily habit and goal tracker. It has an animated 3D geometric wave background, an interactive demo in a macOS-style window, a browser extension section, a why-this-extension section, an FAQ and a language menu. Green and blue colour scheme, dark mode.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +24,7 @@ nav{display:flex;align-items:center;gap:22px;height:64px}
 nav a.l{color:var(--mute);text-decoration:none;font-weight:500;transition:color .3s}
 nav a.l:hover{color:var(--ink)}
 .sp{flex:1}
+.navr{display:flex;align-items:center;gap:22px}
 @media(max-width:620px){nav a.l{display:none}}
 .btn{border:0;cursor:pointer;font:600 15px "DM Sans";padding:12px 22px;border-radius:999px;background:var(--g);color:var(--btnink);text-decoration:none;display:inline-block;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
@@ -134,11 +134,15 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <header><div class="wrap"><nav>
-<a class="logo" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Tidal</a><span class="sp"></span>
-<a class="l" href="#demo" data-i18n="navDemo">Demo</a><a class="l" href="#extension" data-i18n="navExt">Extension</a><a class="l" href="/install" data-i18n="navInstall">Install</a><a class="l" href="#faq" data-i18n="navFaq">FAQ</a>
+<a class="logo" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Tidal</a>
+<a class="l" href="#extension" data-i18n="navExt">Extension</a>
+<span class="sp"></span>
+<div class="navr">
+<a class="l" href="#demo" data-i18n="navDemo">Demo</a><a class="l" href="#faq" data-i18n="navFaq">FAQ</a><a class="l" href="/install" data-i18n="navInstall">Install</a>
 <div class="lang">
 <button id="lg" aria-label="Language" aria-haspopup="true" aria-expanded="false"><span class="globe"></span></button>
 <div class="lmenu" id="lmenu" role="menu"></div>
+</div>
 </div>
 </nav></div></header>
 <main id="top">
