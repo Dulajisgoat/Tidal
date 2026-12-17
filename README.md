@@ -4,4 +4,4 @@ _________
 Control your waves. 
 __________________
 
-This web is a Habit Tracker. 
+This web is a Habit Tracker and shows how the extension that I am going to build works. 
