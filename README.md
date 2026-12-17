@@ -1,1 +1,4 @@
-# Tidal
+**tidal**
+_________
+
+Control your waves. 
