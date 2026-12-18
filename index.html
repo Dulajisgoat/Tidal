@@ -16,7 +16,7 @@ h1,h2,h3{font-family:Sora,"DM Sans",sans-serif;letter-spacing:-.02em;line-height
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main,header,footer{position:relative;z-index:1}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:16px;height:64px}
 .logo{font:700 20px Sora;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:1}
 .logo img{width:28px;height:28px;border-radius:8px;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -45,11 +45,35 @@ section{padding:80px 0}
 .sh h2{font-size:clamp(28px,4.5vw,44px)}
 .sh p{color:var(--mute);margin-top:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
+
+/* shuffled, pick-up cards */
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:960px;margin:0 auto;padding:18px 0}
+@media(max-width:800px){.deck{grid-template-columns:1fr;gap:4px}}
+.pick{--r:0deg;--x:0px;--y:0px;--sx:0px;position:relative;z-index:1;cursor:pointer;background:var(--bg2);box-shadow:0 14px 30px -18px rgba(0,0,0,.8);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .55s cubic-bezier(.2,.9,.3,1.3),border-color .3s,background .3s,opacity .4s,filter .4s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.deck>.pick:nth-child(1){--r:-4deg;--x:12px;--y:8px;--sx:130%}
+.deck>.pick:nth-child(2){--r:3deg;--x:0px;--y:-10px;--sx:0%}
+.deck>.pick:nth-child(3){--r:-2.5deg;--x:-12px;--y:12px;--sx:-130%}
+@media(max-width:800px){
+.deck>.pick:nth-child(1){--r:-2deg;--x:8px;--y:0;--sx:0%}
+.deck>.pick:nth-child(2){--r:2deg;--x:-8px;--y:0}
+.deck>.pick:nth-child(3){--r:-1.5deg;--x:6px;--y:0;--sx:0%}
+}
+.pick:hover,.pick:focus-visible,.pick.up{z-index:6;border-color:var(--g);transform:translate(0,-18px) rotate(0deg) scale(1.06)}
+.pick.up{background:var(--bg);box-shadow:0 28px 50px -20px rgba(0,0,0,.9)}
+.deck:has(.up) .pick:not(.up){opacity:.5;filter:blur(1px)}
+.deck.on>.pick{animation:deal .9s cubic-bezier(.2,.9,.3,1.1) backwards}
+.deck.on>.pick:nth-child(1){animation-delay:.05s}
+.deck.on>.pick:nth-child(2){animation-delay:.2s}
+.deck.on>.pick:nth-child(3){animation-delay:.35s}
+@keyframes deal{
+0%{opacity:0;transform:translate(var(--sx),-60px) rotate(calc(var(--r) * -3)) scale(.85)}
+60%{opacity:1}
+100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+}
 .steps .n{font:700 14px Sora;color:var(--g);margin-bottom:12px;display:block}
-.steps h3{font-size:20px;margin-bottom:10px}
-.steps p{color:var(--mute)}
+.pick h3{font-size:20px;margin-bottom:10px}
+.pick p{color:var(--mute)}
+
 .demo{display:grid;grid-template-columns:300px 1fr;gap:20px}
 @media(max-width:800px){.demo{grid-template-columns:1fr}}
 .mac{position:relative;padding:44px 14px 14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
@@ -103,10 +127,6 @@ section{padding:80px 0}
 .extcopy p{color:var(--mute);margin-bottom:24px}
 .extcopy ul{list-style:none;color:var(--mute);display:grid;gap:10px;margin-bottom:28px}
 .extcopy li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:10px;vertical-align:middle}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:0 auto}
-@media(max-width:800px){.why{grid-template-columns:1fr}}
-.why h3{font-size:20px;margin-bottom:10px}
-.why p{color:var(--mute)}
 .faq{max-width:720px;margin:0 auto;display:grid;gap:12px}
 .q{border:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden;transition:border-color .4s}
 .q.o{border-color:var(--g)}
@@ -143,10 +163,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 
 <section id="how"><div class="wrap">
 <div class="sh rv"><h2>How it works</h2><p>Three steps, a few seconds each.</p></div>
-<div class="steps rv">
-<div class="card"><span class="n">01</span><h3>Pick your habits</h3><p>Choose a quick preset or type your own, then set a daily goal for each one.</p></div>
-<div class="card"><span class="n">02</span><h3>Log as you go</h3><p>Tap + when you finish a glass of water or a page. Your progress ring updates straight away.</p></div>
-<div class="card"><span class="n">03</span><h3>Look back</h3><p>Weekly bars show which days went well, so you can adjust a goal that is too heavy or too light.</p></div>
+<div class="deck steps rv">
+<div class="card pick" tabindex="0"><span class="n">01</span><h3>Pick your habits</h3><p>Choose a quick preset or type your own, then set a daily goal for each one.</p></div>
+<div class="card pick" tabindex="0"><span class="n">02</span><h3>Log as you go</h3><p>Tap + when you finish a glass of water or a page. Your progress ring updates straight away.</p></div>
+<div class="card pick" tabindex="0"><span class="n">03</span><h3>Look back</h3><p>Weekly bars show which days went well, so you can adjust a goal that is too heavy or too light.</p></div>
 </div>
 </div></section>
 
@@ -169,10 +189,10 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 
 <section id="benefits"><div class="wrap">
 <div class="sh rv"><h2>Benefits</h2><p>Small habits add up when you can see them.</p></div>
-<div class="why rv">
-<div class="card"><h3>Less time, more done</h3><p>Logging a habit takes one click from any tab, so it never costs you a page of your day.</p></div>
-<div class="card"><h3>Seen, not forgotten</h3><p>Your goals sit one click away, so you notice what is left before the day slips by.</p></div>
-<div class="card"><h3>Progress you can see</h3><p>Weekly bars turn steady effort into visible progress and show when a goal needs adjusting.</p></div>
+<div class="deck rv">
+<div class="card pick" tabindex="0"><h3>Less time, more done</h3><p>Logging a habit takes one click from any tab, so it never costs you a page of your day.</p></div>
+<div class="card pick" tabindex="0"><h3>Seen, not forgotten</h3><p>Your goals sit one click away, so you notice what is left before the day slips by.</p></div>
+<div class="card pick" tabindex="0"><h3>Progress you can see</h3><p>Weekly bars turn steady effort into visible progress and show when a goal needs adjusting.</p></div>
 </div>
 </div></section>
 
@@ -240,6 +260,14 @@ cam.position.x+=(mx*3-cam.position.x)*.04;cam.lookAt(0,0,0);
 mesh.rotation.y=Math.sin(t*.4)*.12;
 ren.render(scn,cam)})(t0);
 }catch(e){document.getElementById('bg').style.display='none'}
+
+/* pick-up cards: tap or Enter to lift one, tap again or elsewhere to put it back */
+function dropOthers(keep){[].forEach.call(document.querySelectorAll('.pick.up'),function(x){if(x!==keep)x.classList.remove('up')})}
+document.addEventListener('click',function(e){var c=e.target.closest('.pick');dropOthers(c);if(c)c.classList.toggle('up')});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){dropOthers(null);return}
+var c=e.target.closest&&e.target.closest('.pick');
+if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();dropOthers(c);c.classList.toggle('up')}});
 
 /* demo */
 var presets=[['Drink water',8],['Read',20],['Workout',30],['Meditate',10],['Walk',6]];
