@@ -9,38 +9,34 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#061219;--bg2:#0a1d27;--ink:#e6f6f3;--mute:#8fb0b3;--card:rgba(12,30,40,.6);--line:rgba(160,230,220,.14);--g:#34d399;--b:#4f9bff;--btnink:#021410;--shadow:0 20px 50px -20px rgba(0,0,0,.7);box-sizing:border-box;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f2faf8;--bg2:#e3f3f1;--ink:#0c2a30;--mute:#4d6b70;--card:rgba(255,255,255,.7);--line:rgba(12,42,48,.12);--g:#0fa87a;--b:#2563eb;--btnink:#ffffff;--shadow:0 20px 50px -20px rgba(15,100,110,.35);color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans","Noto Sans Arabic","Noto Sans Sinhala","Noto Sans Tamil","Noto Sans Devanagari","Noto Sans SC",system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-h1,h2,h3{font-family:Sora,"DM Sans","Noto Sans Arabic","Noto Sans Sinhala","Noto Sans Tamil","Noto Sans Devanagari","Noto Sans SC",sans-serif;letter-spacing:-.02em;line-height:1.1}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transition:background .5s,color .5s}
+h1,h2,h3{font-family:Sora,"DM Sans",sans-serif;letter-spacing:-.02em;line-height:1.1}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main,header,footer{position:relative;z-index:1}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:22px;height:64px}
-.logo{font:700 20px Sora;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid var(--line);transition:background .5s,border-color .5s}
+nav{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font:700 20px Sora;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:1}
 .logo img{width:28px;height:28px;border-radius:8px;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .logo:hover img{transform:rotate(10deg) scale(1.1)}
-nav a.l{color:var(--mute);text-decoration:none;font-weight:500;transition:color .3s}
-nav a.l:hover{color:var(--ink)}
-.sp{flex:1}
-.navr{display:flex;align-items:center;gap:22px}
-@media(max-width:620px){nav a.l{display:none}}
+.navc{display:flex;align-items:center;justify-content:center;gap:26px;flex:0 0 auto}
+.navc a{color:var(--mute);text-decoration:none;font-weight:500;transition:color .3s}
+.navc a:hover{color:var(--ink)}
+.navr{flex:1;display:flex;justify-content:flex-end}
+@media(max-width:620px){.navc{display:none}}
 .btn{border:0;cursor:pointer;font:600 15px "DM Sans";padding:12px 22px;border-radius:999px;background:var(--g);color:var(--btnink);text-decoration:none;display:inline-block;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--b);outline-offset:3px}
-.lang{position:relative}
-#lg{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-#lg:hover{transform:rotate(12deg) scale(1.06)}
-.globe{position:relative;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%}
-.globe::before{content:"";position:absolute;left:50%;top:-1.5px;bottom:-1.5px;width:8px;margin-left:-4px;border:1.5px solid var(--ink);border-radius:50%}
-.globe::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:50%;height:1.5px;margin-top:-.75px;background:var(--ink)}
-.lmenu{position:absolute;right:0;top:52px;min-width:190px;padding:6px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);display:none;z-index:20}
-.lmenu.open{display:block}
-.lmenu button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--ink);font:500 15px "DM Sans";padding:9px 12px;border-radius:10px;cursor:pointer}
-.lmenu button:hover{background:var(--card)}
-.lmenu button.on{color:var(--g);font-weight:600}
+#theme{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+#theme:hover{transform:rotate(25deg) scale(1.08)}
+.ic{position:relative;width:10px;height:10px;border-radius:50%;background:var(--g);transition:all .5s ease}
+.ic::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dashed var(--g);transition:opacity .4s,transform .5s ease}
+:root[data-theme="dark"] .ic{width:12px;height:12px;background:transparent;box-shadow:inset -5px -2px 0 0 var(--g);transform:rotate(-20deg)}
+:root[data-theme="dark"] .ic::before{opacity:0;transform:scale(.5)}
 .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 0 40px}
 .hero h1{font-size:clamp(40px,8vw,84px);max-width:13ch}
 .grad{color:var(--g)}
@@ -136,25 +132,22 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 <canvas id="bg" aria-hidden="true"></canvas>
 <header><div class="wrap"><nav>
 <a class="logo" href="#top"><img src="assets/icon.png" alt="" width="28" height="28">Tidal</a>
-<a class="l" href="#extension" data-i18n="navExt">Extension</a>
-<span class="sp"></span>
-<div class="navr">
-<a class="l" href="#demo" data-i18n="navDemo">Demo</a><a class="l" href="#faq" data-i18n="navFaq">FAQ</a><a class="l" href="/install" data-i18n="navInstall">Install</a>
-<div class="lang">
-<button id="lg" aria-label="Language" aria-haspopup="true" aria-expanded="false"><span class="globe"></span></button>
-<div class="lmenu" id="lmenu" role="menu"></div>
+<div class="navc">
+<a href="#extension">Extension</a><a href="#demo">Demo</a><a href="/install">Install</a><a href="#faq">FAQ</a>
 </div>
+<div class="navr">
+<button id="theme" aria-label="Switch between light and dark mode"><span class="ic"></span></button>
 </div>
 </nav></div></header>
 <main id="top">
 <div class="wrap hero">
-<h1 class="in" data-i18n="heroT">Small habits. <span class="grad">Steady waves.</span></h1>
-<p class="in" data-i18n="heroP">See everything you got done today in one calm view. Set your own goals and habits in a few clicks.</p>
-<div class="row2 in"><a class="btn" href="#demo" data-i18n="btnDemo">Try the demo</a><a class="btn ghost" href="#extension" data-i18n="btnExt">Get the extension</a></div>
+<h1 class="in">Small habits. <span class="grad">Steady waves.</span></h1>
+<p class="in">See everything you got done today in one calm view. Set your own goals and habits in a few clicks.</p>
+<div class="row2 in"><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#extension">Get the extension</a></div>
 </div>
 
 <section id="demo"><div class="wrap">
-<div class="sh rv"><h2 data-i18n="demoT">Your day, at a glance</h2><p data-i18n="demoS">This is a live demo. Tap a habit, change a goal, or add your own.</p></div>
+<div class="sh rv"><h2>Your day, at a glance</h2><p>This is a live demo. Tap a habit, change a goal, or add your own.</p></div>
 <div class="demo rv mac">
 <div class="card today">
 <div class="ringw"><svg viewBox="0 0 200 200" width="200" height="200"><circle class="rt" cx="100" cy="100" r="82"/><circle id="rp" cx="100" cy="100" r="82"/></svg>
@@ -171,7 +164,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 </div></section>
 
 <section id="extension"><div class="wrap">
-<div class="sh rv"><h2 data-i18n="extT">Tidal in your browser</h2><p data-i18n="extS">Check today’s goals from a small popup, without opening a new tab.</p></div>
+<div class="sh rv"><h2>Tidal in your browser</h2><p>Check today’s goals from a small popup, without opening a new tab.</p></div>
 <div class="ext rv">
 <div class="card popup" aria-label="Tidal extension preview">
 <div class="ph"><b>Today</b><span id="xp">0%</span></div>
@@ -181,20 +174,20 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 <div class="xl"><span>Workout</span><span id="x3">0 / 30</span></div>
 </div>
 <div class="extcopy">
-<h3 data-i18n="logT">Log habits from any tab</h3>
-<p data-i18n="logP">The extension mirrors your daily view, so a quick click is all it takes to update a goal.</p>
-<ul><li data-i18n="li1">Same habits and goals as the web app</li><li data-i18n="li2">One-click progress updates</li><li data-i18n="li3">Clean, dark and easy on the eyes</li></ul>
-<a class="btn" href="/install" data-i18n="addB">Add to browser</a>
+<h3>Log habits from any tab</h3>
+<p>The extension mirrors your daily view, so a quick click is all it takes to update a goal.</p>
+<ul><li>Same habits and goals as the web app</li><li>One-click progress updates</li><li>Clean, dark and easy on the eyes</li></ul>
+<a class="btn" href="/install">Add to browser</a>
 </div>
 </div>
 </div></section>
 
 <section id="why"><div class="wrap">
-<div class="sh rv"><h2 data-i18n="whyT">Why is this extension better than doing nothing with your time?</h2><p data-i18n="whyS">A few seconds a day, checked at a glance, turns into habits you can see.</p></div>
+<div class="sh rv"><h2>Why is this extension better than doing nothing with your time?</h2><p>A few seconds a day, checked at a glance, turns into habits you can see.</p></div>
 <div class="why rv">
-<div class="card"><h3 data-i18n="w1t">Less time, more done</h3><p data-i18n="w1p">Logging a habit takes one click from any tab, so it never costs you a page of your day.</p></div>
-<div class="card"><h3 data-i18n="w2t">Seen, not forgotten</h3><p data-i18n="w2p">Your goals sit one click away, so you notice what is left before the day slips by.</p></div>
-<div class="card"><h3 data-i18n="w3t">Progress you can see</h3><p data-i18n="w3p">Weekly bars show how each day compares, so steady effort looks like steady progress.</p></div>
+<div class="card"><h3>Less time, more done</h3><p>Logging a habit takes one click from any tab, so it never costs you a page of your day.</p></div>
+<div class="card"><h3>Seen, not forgotten</h3><p>Your goals sit one click away, so you notice what is left before the day slips by.</p></div>
+<div class="card"><h3>Progress you can see</h3><p>Weekly bars show how each day compares, so steady effort looks like steady progress.</p></div>
 </div>
 </div></section>
 
@@ -209,11 +202,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 </div></section>
 
 <section id="faq"><div class="wrap">
-<div class="sh rv"><h2 data-i18n="faqT">Still Wondering?</h2></div>
+<div class="sh rv"><h2>Still Wondering?</h2></div>
 <div class="faq rv" id="fq"></div>
 </div></section>
 </main>
-<footer data-i18n="footer">© 2026 Tidal. Built for calm, consistent days.</footer>
+<footer>© 2026 Tidal. Built for calm, consistent days.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -222,33 +215,14 @@ var root=document.documentElement;
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
-/* translations */
-var T={
-en:{navDemo:"Demo",navExt:"Extension",navInstall:"Install",navFaq:"FAQ",heroT:"Small habits. <span class='grad'>Steady waves.</span>",heroP:"See everything you got done today in one calm view. Set your own goals and habits in a few clicks.",btnDemo:"Try the demo",btnExt:"Get the extension",demoT:"Your day, at a glance",demoS:"This is a live demo. Tap a habit, change a goal, or add your own.",extT:"Tidal in your browser",extS:"Check today’s goals from a small popup, without opening a new tab.",logT:"Log habits from any tab",logP:"The extension mirrors your daily view, so a quick click is all it takes to update a goal.",li1:"Same habits and goals as the web app",li2:"One-click progress updates",li3:"Clean, dark and easy on the eyes",addB:"Add to browser",whyT:"Why is this extension better than doing nothing with your time?",whyS:"A few seconds a day, checked at a glance, turns into habits you can see.",w1t:"Less time, more done",w1p:"Logging a habit takes one click from any tab, so it never costs you a page of your day.",w2t:"Seen, not forgotten",w2p:"Your goals sit one click away, so you notice what is left before the day slips by.",w3t:"Progress you can see",w3p:"Weekly bars show how each day compares, so steady effort looks like steady progress.",faqT:"Still Wondering?",footer:"© 2026 Tidal. Built for calm, consistent days."},
-ar:{navDemo:"العرض التوضيحي",navExt:"الإضافة",navInstall:"تثبيت",navFaq:"الأسئلة",heroT:"عادات صغيرة. <span class='grad'>أمواج ثابتة.</span>",heroP:"شاهد كل ما أنجزته اليوم في نظرة هادئة واحدة. حدد أهدافك وعاداتك بنقرات قليلة.",btnDemo:"جرّب العرض",btnExt:"احصل على الإضافة",demoT:"يومك في لمحة",demoS:"هذا عرض مباشر. اضغط على عادة، أو غيّر هدفاً، أو أضف عادتك الخاصة.",extT:"Tidal في متصفحك",extS:"تابع أهداف اليوم من نافذة منبثقة صغيرة دون فتح تبويب جديد.",logT:"سجّل عاداتك من أي تبويب",logP:"تعكس الإضافة عرض يومك، لذا تكفي نقرة سريعة لتحديث أي هدف.",li1:"نفس العادات والأهداف الموجودة في تطبيق الويب",li2:"تحديثات التقدم بنقرة واحدة",li3:"تصميم داكن نظيف ومريح للعين",addB:"أضف إلى المتصفح",whyT:"لماذا هذه الإضافة أفضل من عدم استغلال وقتك؟",whyS:"بضع ثوانٍ يومياً، تُراجع بنظرة واحدة، تتحول إلى عادات تراها.",w1t:"وقت أقل، إنجاز أكثر",w1p:"تسجيل العادة يتطلب نقرة واحدة من أي تبويب، فلا يكلفك ذلك صفحة من يومك.",w2t:"مرئية، لا منسية",w2p:"أهدافك على بعد نقرة، فتلاحظ ما تبقى قبل أن يمضي اليوم.",w3t:"تقدم تراه",w3p:"تُظهر الأعمدة الأسبوعية مقارنة كل يوم، فيبدو الجهد المتواصل تقدماً ثابتاً.",faqT:"هل لديك استفسار؟",footer:"© 2026 Tidal. صُمم من أجل أيام هادئة ومنتظمة."},
-si:{navDemo:"ආදර්ශනය",navExt:"දිගුව",navInstall:"ස්ථාපනය",navFaq:"නිතර අසන ප්‍රශ්න",heroT:"කුඩා පුරුදු. <span class='grad'>ස්ථාවර රළ.</span>",heroP:"අද දින ඔබ කළ සියල්ල එක් සන්සුන් දසුනකින් බලන්න. ක්ලික් කිහිපයකින් ඔබේම ඉලක්ක සහ පුරුදු සකසන්න.",btnDemo:"ආදර්ශනය උත්සාහ කරන්න",btnExt:"දිගුව ලබා ගන්න",demoT:"ඔබේ දිනය, එක බැල්මකින්",demoS:"මෙය සජීවී ආදර්ශනයකි. පුරුද්දක් ස්පර්ශ කරන්න, ඉලක්කයක් වෙනස් කරන්න, හෝ ඔබේම එකක් එක් කරන්න.",extT:"ඔබේ බ්‍රවුසරයේ Tidal",extS:"කුඩා උත්පතන කවුළුවකින් අද ඉලක්ක බලන්න, නව ටැබ් එකක් විවෘත නොකර.",logT:"ඕනෑම ටැබ් එකකින් පුරුදු සටහන් කරන්න",logP:"දිගුව ඔබේ දෛනික දසුන පිළිබිඹු කරයි, එබැවින් ඉලක්කයක් යාවත්කාලීන කිරීමට එක ක්ලික් එකක් ප්‍රමාණවත්ය.",li1:"වෙබ් යෙදුමේ ම පුරුදු සහ ඉලක්ක",li2:"එක ක්ලික් එකකින් ප්‍රගති යාවත්කාලීන",li3:"පිරිසිදු, අඳුරු, ඇසට පහසු පෙනුම",addB:"බ්‍රවුසරයට එක් කරන්න",whyT:"කාලය නිෂ්ක්‍රීයව ගත කිරීමට වඩා මෙම දිගුව හොඳ වන්නේ ඇයි?",whyS:"දිනකට තත්පර කිහිපයක්, එක බැල්මකින් පරීක්ෂා කර, ඔබට දැකිය හැකි පුරුදු බවට පත් වේ.",w1t:"අඩු කාලය, වැඩි ක්‍රියාව",w1p:"ඕනෑම ටැබ් එකකින් පුරුද්දක් සටහන් කිරීමට එක ක්ලික් එකක් පමණි.",w2t:"දැකිය හැකි, අමතක නොවන",w2p:"ඔබේ ඉලක්ක එක ක්ලික් එකක් දුරින් ඇත, දවස ගෙවී යාමට පෙර ඉතිරිය දැනගන්න.",w3t:"ඔබට දැකිය හැකි ප්‍රගතිය",w3p:"සතිපතා තීරු දින එකිනෙක සංසන්දනය කරයි, ස්ථාවර උත්සාහය ස්ථාවර ප්‍රගතියක් ලෙස පෙනේ.",faqT:"තව ප්‍රශ්න තිබේද?",footer:"© 2026 Tidal. සන්සුන්, ස්ථාවර දින සඳහා නිර්මාණය කළ."},
-es:{navDemo:"Demo",navExt:"Extensión",navInstall:"Instalar",navFaq:"Preguntas",heroT:"Pequeños hábitos. <span class='grad'>Olas constantes.</span>",heroP:"Mira todo lo que hiciste hoy en una vista tranquila. Define tus metas y hábitos en pocos clics.",btnDemo:"Prueba la demo",btnExt:"Obtén la extensión",demoT:"Tu día de un vistazo",demoS:"Esta es una demo en vivo. Toca un hábito, cambia una meta o añade el tuyo.",extT:"Tidal en tu navegador",extS:"Revisa las metas de hoy desde una ventana pequeña, sin abrir una pestaña nueva.",logT:"Registra hábitos desde cualquier pestaña",logP:"La extensión refleja tu vista diaria, así que un clic basta para actualizar una meta.",li1:"Mismos hábitos y metas que en la web",li2:"Actualizaciones de progreso con un clic",li3:"Diseño limpio, oscuro y cómodo para la vista",addB:"Añadir al navegador",whyT:"¿Por qué esta extensión es mejor que no hacer nada con tu tiempo?",whyS:"Unos segundos al día, revisados de un vistazo, se convierten en hábitos que puedes ver.",w1t:"Menos tiempo, más logros",w1p:"Registrar un hábito toma un clic desde cualquier pestaña, así que no te quita una página de tu día.",w2t:"Visible, no olvidado",w2p:"Tus metas están a un clic, así que notas lo que falta antes de que el día se escape.",w3t:"Progreso que puedes ver",w3p:"Las barras semanales muestran cómo se compara cada día, así que el esfuerzo constante se ve como progreso constante.",faqT:"¿Aún tienes dudas?",footer:"© 2026 Tidal. Hecho para días tranquilos y constantes."},
-fr:{navDemo:"Démo",navExt:"Extension",navInstall:"Installer",navFaq:"FAQ",heroT:"Petites habitudes. <span class='grad'>Vagues stables.</span>",heroP:"Voyez tout ce que vous avez accompli aujourd’hui en un coup d’œil. Définissez vos objectifs et habitudes en quelques clics.",btnDemo:"Essayer la démo",btnExt:"Obtenir l’extension",demoT:"Votre journée en un coup d’œil",demoS:"Ceci est une démo en direct. Touchez une habitude, changez un objectif ou ajoutez le vôtre.",extT:"Tidal dans votre navigateur",extS:"Consultez les objectifs du jour dans une petite fenêtre, sans ouvrir un nouvel onglet.",logT:"Notez vos habitudes depuis n’importe quel onglet",logP:"L’extension reprend votre vue quotidienne : un clic suffit pour mettre un objectif à jour.",li1:"Mêmes habitudes et objectifs que sur le web",li2:"Mises à jour de progression en un clic",li3:"Un design sombre, net et doux pour les yeux",addB:"Ajouter au navigateur",whyT:"Pourquoi cette extension vaut-elle mieux que ne rien faire de son temps ?",whyS:"Quelques secondes par jour, vérifiées d’un coup d’œil, deviennent des habitudes visibles.",w1t:"Moins de temps, plus de résultats",w1p:"Noter une habitude prend un clic depuis n’importe quel onglet, sans vous coûter une page de votre journée.",w2t:"Visible, jamais oublié",w2p:"Vos objectifs sont à un clic, pour voir ce qui reste avant que la journée ne file.",w3t:"Une progression visible",w3p:"Les barres hebdomadaires comparent chaque jour, pour que l’effort régulier ressemble à une progression régulière.",faqT:"Encore des questions ?",footer:"© 2026 Tidal. Conçu pour des journées calmes et régulières."},
-zh:{navDemo:"演示",navExt:"扩展程序",navInstall:"安装",navFaq:"常见问题",heroT:"小习惯，<span class='grad'>稳稳的浪花。</span>",heroP:"在一个平静的视图中查看你今天完成的一切。只需几次点击，即可设定你自己的目标和习惯。",btnDemo:"试用演示",btnExt:"获取扩展程序",demoT:"一目了然的今日",demoS:"这是实时演示。点击习惯、修改目标，或添加你自己的习惯。",extT:"浏览器中的 Tidal",extS:"在小弹窗中查看今日目标，无需打开新标签页。",logT:"在任意标签页记录习惯",logP:"扩展程序会同步你的每日视图，一次点击即可更新目标。",li1:"与网页版相同的习惯和目标",li2:"一键更新进度",li3:"清爽的深色界面，护眼舒适",addB:"添加到浏览器",whyT:"与其让时间白白流逝，这款扩展强在哪里？",whyS:"每天几秒钟，一眼查看，就能变成清晰可见的习惯。",w1t:"更省时间，完成更多",w1p:"在任意标签页点击一次即可记录习惯，不会占用你一整页的时间。",w2t:"看得见，不会忘",w2p:"目标触手可及，在一天溜走之前，你就能看到还剩什么。",w3t:"进步看得见",w3p:"每周条形图对比每天的表现，让持续的努力变成持续的进步。",faqT:"还有疑问？",footer:"© 2026 Tidal. 为平静而稳定的每一天而设计。"},
-hi:{navDemo:"डेमो",navExt:"एक्सटेंशन",navInstall:"इंस्टॉल",navFaq:"सामान्य प्रश्न",heroT:"छोटी आदतें। <span class='grad'>स्थिर लहरें।</span>",heroP:"एक शांत दृश्य में आज आपने जो कुछ किया, सब देखें। कुछ ही क्लिक में अपने लक्ष्य और आदतें तय करें।",btnDemo:"डेमो आज़माएँ",btnExt:"एक्सटेंशन पाएँ",demoT:"एक नज़र में आपका दिन",demoS:"यह एक लाइव डेमो है। कोई आदत टैप करें, लक्ष्य बदलें या अपनी आदत जोड़ें।",extT:"आपके ब्राउज़र में Tidal",extS:"नए टैब खोले बिना एक छोटी पॉपअप विंडो में आज के लक्ष्य देखें।",logT:"किसी भी टैब से आदतें दर्ज करें",logP:"एक्सटेंशन आपके दैनिक दृश्य को दर्शाता है, इसलिए लक्ष्य अपडेट करने के लिए एक क्लिक काफी है।",li1:"वेब ऐप जैसी ही आदतें और लक्ष्य",li2:"एक क्लिक में प्रगति अपडेट",li3:"साफ़, गहरा और आँखों को आरामदायक",addB:"ब्राउज़र में जोड़ें",whyT:"समय यूँ ही गंवाने से यह एक्सटेंशन बेहतर क्यों है?",whyS:"रोज़ कुछ सेकंड, एक नज़र में जाँचे गए, दिखने वाली आदतों में बदल जाते हैं।",w1t:"कम समय, ज़्यादा काम",w1p:"किसी भी टैब से आदत दर्ज करने में एक क्लिक लगता है, दिन का एक पन्ना नहीं जाता।",w2t:"दिखता है, भूलता नहीं",w2p:"आपके लक्ष्य एक क्लिक दूर हैं, ताकि दिन निकलने से पहले आप देख सकें कि क्या बाकी है।",w3t:"प्रगति जो दिखे",w3p:"साप्ताहिक बार दिखाते हैं कि हर दिन कैसा रहा, ताकि लगातार प्रयास लगातार प्रगति जैसा दिखे।",faqT:"अभी भी सवाल हैं?",footer:"© 2026 Tidal. शांत और नियमित दिनों के लिए बनाया गया।"},
-ta:{navDemo:"டெமோ",navExt:"நீட்டிப்பு",navInstall:"நிறுவு",navFaq:"அடிக்கடி கேட்கும் கேள்விகள்",heroT:"சிறிய பழக்கங்கள். <span class='grad'>நிலையான அலைகள்.</span>",heroP:"இன்று நீங்கள் செய்த அனைத்தையும் ஒரே அமைதியான பார்வையில் பாருங்கள். சில கிளிக்குகளில் உங்கள் இலக்குகளையும் பழக்கங்களையும் அமைக்கலாம்.",btnDemo:"டெமோவை முயலுங்கள்",btnExt:"நீட்டிப்பைப் பெறுங்கள்",demoT:"ஒரு பார்வையில் உங்கள் நாள்",demoS:"இது நேரடி டெமோ. ஒரு பழக்கத்தைத் தட்டுங்கள், இலக்கை மாற்றுங்கள் அல்லது உங்களுடையதைச் சேர்க்கலாம்.",extT:"உங்கள் உலாவியில் Tidal",extS:"புதிய தாவலைத் திறக்காமல் சிறிய பாப்-அப்பில் இன்றைய இலக்குகளைப் பாருங்கள்.",logT:"எந்த தாவலிலிருந்தும் பழக்கங்களைப் பதிவு செய்யுங்கள்",logP:"நீட்டிப்பு உங்கள் தினசரி பார்வையைப் பிரதிபலிக்கிறது, இலக்கைப் புதுப்பிக்க ஒரு கிளிக் போதும்.",li1:"இணைய செயலியின் அதே பழக்கங்களும் இலக்குகளும்",li2:"ஒரே கிளிக்கில் முன்னேற்றப் புதுப்பிப்பு",li3:"சுத்தமான, இருண்ட, கண்களுக்கு இதமான வடிவமைப்பு",addB:"உலாவியில் சேர்",whyT:"நேரத்தை வீணடிப்பதை விட இந்த நீட்டிப்பு ஏன் சிறந்தது?",whyS:"நாளொன்றுக்கு சில வினாடிகள், ஒரு பார்வையில் சரிபார்த்தால், தெரியும் பழக்கங்களாக மாறும்.",w1t:"குறைந்த நேரம், அதிக சாதனை",w1p:"எந்த தாவலிலிருந்தும் ஒரு கிளிக்கில் பழக்கத்தைப் பதிவு செய்யலாம், உங்கள் நாளின் ஒரு பக்கத்தை அது எடுக்காது.",w2t:"கண்ணில் படும், மறக்கப்படாது",w2p:"உங்கள் இலக்குகள் ஒரு கிளிக் தொலைவில் உள்ளன, நாள் கடப்பதற்கு முன் எது மீதம் என்பதைக் காணலாம்.",w3t:"நீங்கள் பார்க்கக்கூடிய முன்னேற்றம்",w3p:"வாராந்திரப் பட்டைகள் ஒவ்வொரு நாளையும் ஒப்பிடுகின்றன, நிலையான முயற்சி நிலையான முன்னேற்றமாகத் தெரியும்.",faqT:"இன்னும் சந்தேகங்களா?",footer:"© 2026 Tidal. அமைதியான, நிலையான நாட்களுக்காக உருவாக்கப்பட்டது."}
-};
-var LANGS=[["en","English"],["ar","العربية"],["si","සිංහල"],["es","Español"],["fr","Français"],["zh","中文"],["hi","हिन्दी"],["ta","தமிழ்"]];
-function applyLang(l){
-var d=T[l]||T.en;
-root.lang=l;root.dir=(l==='ar')?'rtl':'ltr';
-document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.innerHTML=d[k]});
-document.querySelectorAll('#lmenu button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
-sv('tidal-lang',l)}
-var menu=document.getElementById('lmenu'),lgb=document.getElementById('lg');
-menu.innerHTML=LANGS.map(function(p){return'<button type="button" role="menuitem" data-lang="'+p[0]+'">'+p[1]+'</button>'}).join('');
-lgb.onclick=function(e){e.stopPropagation();var o=menu.classList.toggle('open');lgb.setAttribute('aria-expanded',o)};
-menu.onclick=function(e){var b=e.target.closest('button');if(!b)return;applyLang(b.dataset.lang);menu.classList.remove('open');lgb.setAttribute('aria-expanded','false')};
-document.addEventListener('click',function(e){if(!e.target.closest('.lang')){menu.classList.remove('open');lgb.setAttribute('aria-expanded','false')}});
-var savedLang=ld('tidal-lang');applyLang(T[savedLang]?savedLang:'en');
+/* theme: dark by default, light on request */
+var th=ld('tidal-theme')==='light'?'light':'dark';
+root.setAttribute('data-theme',th);
+document.getElementById('theme').onclick=function(){th=th==='dark'?'light':'dark';root.setAttribute('data-theme',th);sv('tidal-theme',th);tint()};
 
 /* 3D waves (blue only) */
 var mat,geo,pos,ren,cam,scn,mesh,mx=0,vis=true;
+function tint(){if(!mat)return;mat.opacity=th==='dark'?.55:.5}
 try{
 var cv=document.getElementById('bg');
 ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -261,8 +235,8 @@ pos=geo.attributes.position;
 var cols=new Float32Array(pos.count*3),c1=new THREE.Color('#3b82f6'),c2=new THREE.Color('#1d4ed8'),c=new THREE.Color();
 for(var i=0;i<pos.count;i++){c.copy(c1).lerp(c2,(pos.getX(i)/SX+.5)*.7+(pos.getZ(i)/SZ+.5)*.3);cols[i*3]=c.r;cols[i*3+1]=c.g;cols[i*3+2]=c.b}
 geo.setAttribute('color',new THREE.BufferAttribute(cols,3));
-mat=new THREE.MeshBasicMaterial({vertexColors:true,wireframe:true,transparent:true,opacity:.55});
-mesh=new THREE.Mesh(geo,mat);scn.add(mesh);
+mat=new THREE.MeshBasicMaterial({vertexColors:true,wireframe:true,transparent:true});
+mesh=new THREE.Mesh(geo,mat);scn.add(mesh);tint();
 function rs(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.position.z=innerWidth<700?30:22;cam.updateProjectionMatrix()}
 rs();addEventListener('resize',rs);
 addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2});
@@ -326,7 +300,7 @@ document.getElementById('rs').onclick=function(){st.forEach(function(h){h.d=0});
 render();
 
 /* faq */
-var faqs=[['Is Tidal free to try?','Yes. The demo above works right now, with no sign-up. Your habits stay in your own browser.'],['How do I set my own goals?','Pick a quick habit or type your own, then use the arrows next to Goal to raise or lower the daily target. It takes a few clicks.'],['What does the progress ring show?','It shows the average of all your habits today. Finish every goal and the ring closes completely.'],['Can I use it on my phone?','Yes. The layout adapts to any screen size, and the language menu works on phones too.'],['Does the extension sync with the web app?','The extension shows the same habits and progress as the web app, so you can update a goal from either one.']];
+var faqs=[['Is Tidal free to try?','Yes. The demo above works right now, with no sign-up. Your habits stay in your own browser.'],['How do I set my own goals?','Pick a quick habit or type your own, then use the arrows next to Goal to raise or lower the daily target. It takes a few clicks.'],['What does the progress ring show?','It shows the average of all your habits today. Finish every goal and the ring closes completely.'],['Can I use it on my phone?','Yes. The layout adapts to any screen size, and light and dark modes follow your choice.'],['Does the extension sync with the web app?','The extension shows the same habits and progress as the web app, so you can update a goal from either one.']];
 var fq=document.getElementById('fq');
 fq.innerHTML=faqs.map(function(f,i){return'<div class="q'+(i===0?' o':'')+'"><button aria-expanded="'+(i===0)+'">'+f[0]+'<span class="pl"></span></button><div class="a"><div><p>'+f[1]+'</p></div></div></div>'}).join('');
 fq.onclick=function(e){var b=e.target.closest('button');if(!b)return;var q=b.parentNode,o=q.classList.toggle('o');b.setAttribute('aria-expanded',o)};
