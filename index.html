@@ -79,94 +79,46 @@ section{padding:80px 0}
 .mac::before{content:"";position:absolute;top:0;left:0;right:0;height:38px;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--card)}
 .mac::after{content:"";position:absolute;top:13px;left:16px;width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 0 #febc2e,36px 0 0 #28c840}
 
-/* animated cursor walkthrough (pure CSS) */
-.show{max-width:640px;margin:0 auto 44px;--ps:paused}
-.show.on{--ps:running}
-.stage{position:relative;height:300px;overflow:hidden}
-.stage .chips{position:absolute;left:16px;top:16px;margin:0;flex-wrap:nowrap}
-.stage .chip{pointer-events:none;white-space:nowrap}
-.stage .chip.hit{animation:chiphit 14s infinite}
-.stage .row{position:absolute;left:16px;right:16px;top:74px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);animation:showrow 14s infinite}
-.stage .rh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.stage .rh b{flex:1;font-weight:600}
-.stage .cnt{position:relative;width:112px;height:22px;font-size:14px;color:var(--mute)}
-.stage .cnt span{position:absolute;right:0;top:0;white-space:nowrap}
-.stage .pm{display:flex;gap:6px}
-.stage .pm i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);font:600 16px "DM Sans";font-style:normal;color:var(--ink)}
-.stage .pm i.plus{animation:plushit 14s infinite}
-.stage .bar i.fill{width:100%;transition:none;animation:fillbar 14s infinite}
-.stage .sum{position:absolute;left:16px;right:16px;top:166px;display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.stage .rp{position:relative;width:76px;height:76px;flex:none}
-.stage .rp svg{display:block;transform:rotate(-90deg)}
-.stage .rp circle{fill:none;stroke-width:8;stroke-linecap:round}
-.stage .rg{stroke:var(--g);stroke-dasharray:189;stroke-dashoffset:0;animation:ringfill 14s infinite}
-.stage .rp span{position:absolute;inset:0;display:grid;place-content:center;font:700 16px Sora}
-.stage .st b{display:block;font:600 17px Sora}
-.stage .s{position:relative;display:block;height:22px;min-width:170px;color:var(--mute);font-size:14px}
-.stage .s span{position:absolute;left:0;top:0;white-space:nowrap}
-.stage .c0{opacity:0;animation:c0 14s infinite}
-.stage .c1{opacity:0;animation:c1 14s infinite}
-.stage .c2{opacity:0;animation:c2 14s infinite}
-.stage .c3{opacity:1;animation:c3 14s infinite}
-.stage .st0{opacity:0;animation:st0 14s infinite}
-.stage .st1{opacity:1;animation:st1 14s infinite}
-.cursor{position:absolute;left:80%;top:86%;z-index:5;width:20px;height:28px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));animation:cur 14s infinite cubic-bezier(.45,0,.2,1)}
-.cursor::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 100%,28% 74%,48% 100%,64% 92%,45% 66%,92% 66%);transform-origin:0 0;animation:press 14s infinite}
-.cursor::after{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border:2px solid var(--g);border-radius:50%;opacity:0;animation:rip 14s infinite}
-.show .stage *,.show .stage *::before,.show .stage *::after{animation-play-state:var(--ps)!important}
+/* caption */
 .cap{text-align:center;color:var(--mute);font-size:14px;margin:-28px auto 40px;max-width:46ch}
 
-@keyframes cur{
-0%{left:80%;top:86%;opacity:0}
-4%{left:80%;top:86%;opacity:1}
-11%,15%{left:60px;top:34px;opacity:1}
-25%,43.5%{left:calc(100% - 45px);top:101px;opacity:1}
-53%,82%{left:72px;top:212px;opacity:1}
-94%{left:80%;top:86%;opacity:1}
-99%,100%{left:80%;top:86%;opacity:0}
-}
-@keyframes press{
-0%,13%,15.5%,27%,29.5%,34%,36.5%,41%,43.5%,100%{transform:scale(1)}
-14%,28%,35%,42%{transform:scale(.8)}
-}
-@keyframes rip{
-0%,13.9%,17.6%,27.9%,31.1%,34.9%,38.1%,41.9%,45.1%,100%{opacity:0;transform:scale(.3)}
-14%,28%,35%,42%{opacity:.9;transform:scale(.3)}
-17.5%,31%,38%,45%{opacity:0;transform:scale(1.6)}
-}
-@keyframes chiphit{
-0%,13%,19%,100%{background:transparent;color:var(--ink);transform:none}
-14.5%{background:var(--g);color:var(--btnink);transform:scale(.94)}
-}
-@keyframes showrow{
-0%,14%{opacity:0;transform:translateY(10px) scale(.96)}
-17%,92%{opacity:1;transform:none}
-96%,100%{opacity:0;transform:translateY(10px) scale(.96)}
-}
-@keyframes plushit{
-0%,27%,31%,34%,38%,41%,45%,100%{background:transparent;color:var(--ink);transform:none}
-28.5%,35.5%,42.5%{background:var(--g);color:var(--btnink);transform:scale(.9)}
-}
-@keyframes fillbar{
-0%,27.9%{width:0}
-30%,34.9%{width:33%}
-37%,41.9%{width:66%}
-44%,97%{width:100%}
-97.1%,100%{width:0}
-}
-@keyframes ringfill{
-0%,27.9%{stroke-dashoffset:189}
-30%,34.9%{stroke-dashoffset:126}
-37%,41.9%{stroke-dashoffset:63}
-44%,97%{stroke-dashoffset:0}
-97.1%,100%{stroke-dashoffset:189}
-}
-@keyframes c0{0%,27.9%{opacity:1}28%,97%{opacity:0}97.1%,100%{opacity:1}}
-@keyframes c1{0%,27.9%{opacity:0}28%,34.9%{opacity:1}35%,100%{opacity:0}}
-@keyframes c2{0%,34.9%{opacity:0}35%,41.9%{opacity:1}42%,100%{opacity:0}}
-@keyframes c3{0%,41.9%{opacity:0}42%,97%{opacity:1}97.1%,100%{opacity:0}}
-@keyframes st0{0%,43.9%{opacity:1}44%,97%{opacity:0}97.1%,100%{opacity:1}}
-@keyframes st1{0%,43.9%{opacity:0}44%,97%{opacity:1}97.1%,100%{opacity:0}}
+/* guided showcase */
+.s2w{max-width:860px;margin:0 auto 28px}
+.s2{position:relative;display:grid;grid-template-columns:1.5fr 1fr;gap:16px;min-height:400px;overflow:hidden}
+@media(max-width:700px){.s2{grid-template-columns:1fr;min-height:0}}
+.s2lab{grid-column:1/-1;display:flex;align-items:center;gap:10px;font:600 14px Sora;color:var(--g)}
+.s2lab i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:var(--btnink);font-size:13px}
+.s2lab span{transition:opacity .3s}
+.s2 .chips{margin:0 0 12px}
+.s2 .chip{pointer-events:none;white-space:nowrap}
+.s2 .chip.hot{background:var(--g);color:var(--btnink);border-color:transparent;transform:scale(.94)}
+.s2add{display:flex;gap:8px;margin-bottom:12px}
+.s2in{flex:1;min-width:0;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--mute);font-size:15px;white-space:nowrap;overflow:hidden;min-height:40px}
+.s2in.on{color:var(--ink);border-color:var(--g)}
+.s2in.on::after{content:"";display:inline-block;width:1px;height:16px;background:var(--g);margin-left:2px;vertical-align:middle;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.s2add .btn{padding:9px 18px;pointer-events:none}
+.s2add .btn.hot{transform:scale(.94)}
+.s2r{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+.s2r b{font-weight:600;font-size:15px}
+.s2r .cnt{width:auto;height:auto;font-size:13px;text-align:end}
+.s2r .bar{grid-column:1/2}
+.s2r .ctl{margin:0;grid-column:2/3;flex-wrap:nowrap}
+.s2r .ctl button{width:26px;height:26px;font-size:14px;pointer-events:none}
+.s2r .ctl .hot{background:var(--g);color:var(--btnink);border-color:transparent;transform:scale(.9)}
+.s2r .ctl .goal{margin-left:6px;font-size:12px}
+.s2side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.s2side .ringw{width:150px;height:150px;margin:0}
+.s2side .ringw circle{stroke-width:12}
+.s2side .pct{font-size:32px}
+.s2side .week{width:100%;margin-top:4px}
+#s2rp{stroke:var(--g);stroke-dasharray:515;stroke-dashoffset:515;transition:stroke-dashoffset .9s cubic-bezier(.3,.9,.3,1)}
+.cur2{position:absolute;left:0;top:0;z-index:5;width:20px;height:28px;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));transition:transform .85s cubic-bezier(.45,0,.2,1),opacity .4s}
+.cur2::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 100%,28% 74%,48% 100%,64% 92%,45% 66%,92% 66%);transform-origin:0 0;transition:transform .12s}
+.cur2.dn::before{transform:scale(.8)}
+.cur2::after{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border:2px solid var(--g);border-radius:50%;opacity:0}
+.cur2.rip::after{animation:rp2 .5s ease-out}
+@keyframes rp2{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(1.6)}}
 
 /* live demo */
 .demo{display:grid;grid-template-columns:300px 1fr;gap:20px}
@@ -234,7 +186,7 @@ section{padding:80px 0}
 .a>div{overflow:hidden}
 .a p{padding:0 24px 22px;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.in,.rv{opacity:1;transform:none}.cursor{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.in,.rv{opacity:1;transform:none}.cur2{display:none}}
 </style>
 </head>
 <body>
@@ -256,24 +208,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 <section id="how"><div class="wrap">
 <div class="sh rv"><h2>How it works</h2><p>Three steps, a few seconds each.</p></div>
 
-<div class="show mac rv" aria-hidden="true">
-<div class="stage">
-<div class="chips"><span class="chip hit">+ Drink water</span><span class="chip">+ Walk</span></div>
-<div class="row">
-<div class="rh"><b>Drink water</b>
-<span class="cnt"><span class="c0">0 / 3 glasses</span><span class="c1">1 / 3 glasses</span><span class="c2">2 / 3 glasses</span><span class="c3">3 / 3 glasses</span></span>
-<span class="pm"><i>−</i><i class="plus">+</i></span></div>
-<div class="bar"><i class="fill"></i></div>
-</div>
-<div class="sum">
-<div class="rp"><svg viewBox="0 0 76 76" width="76" height="76"><circle class="rt" cx="38" cy="38" r="30"/><circle class="rg" cx="38" cy="38" r="30"/></svg>
-<span class="c0">0%</span><span class="c1">33%</span><span class="c2">67%</span><span class="c3">100%</span></div>
-<div class="st"><b>Today</b><span class="s"><span class="st0">Nothing finished yet</span><span class="st1">Goal reached</span></span></div>
-</div>
-<div class="cursor"></div>
-</div>
-</div>
-<p class="cap">Add a habit, tap +, and watch your day fill up.</p>
 
 <div class="deck steps rv">
 <div class="card pick" tabindex="0"><span class="n">01</span><h3>Pick your habits</h3><p>Choose a quick preset or type your own, then set a daily goal for each one.</p></div>
@@ -284,6 +218,24 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 
 <section id="demo"><div class="wrap">
 <div class="sh rv"><h2>Your day, at a glance</h2><p>This is a live demo. Tap a habit, change a goal, or add your own.</p></div>
+
+<div class="s2w rv" aria-hidden="true">
+<div class="mac"><div class="s2" id="s2">
+<div class="s2lab"><i id="s2n">1</i><span id="s2t">Pick a habit</span></div>
+<div>
+<div class="chips" id="s2c"><span class="chip" data-n="Drink water">+ Drink water</span><span class="chip" data-n="Read">+ Read</span><span class="chip" data-n="Workout">+ Workout</span><span class="chip" data-n="Meditate">+ Meditate</span><span class="chip" data-n="Walk">+ Walk</span></div>
+<div class="s2add"><span class="s2in" id="s2i">Add your own habit</span><span class="btn" id="s2a">Add</span></div>
+<div id="s2l"></div>
+</div>
+<div class="card s2side">
+<div class="ringw"><svg viewBox="0 0 200 200" width="150" height="150"><circle class="rt" cx="100" cy="100" r="82"/><circle id="s2rp" cx="100" cy="100" r="82"/></svg><div class="pct"><span id="s2p">0%</span></div></div>
+<div class="week" id="s2w"></div>
+</div>
+<div class="cur2" id="s2cur"></div>
+</div></div>
+<p class="cap" style="margin-top:14px">Pick habits, log progress, tune your goals, add your own. Everything updates as you go.</p>
+</div>
+
 <div class="demo rv mac">
 <div class="card today">
 <div class="ringw"><svg viewBox="0 0 200 200" width="200" height="200"><circle class="rt" cx="100" cy="100" r="82"/><circle id="rp" cx="100" cy="100" r="82"/></svg>
@@ -425,6 +377,60 @@ document.getElementById('ad').onclick=function(){add(nm.value,5);nm.value=''};
 nm.onkeydown=function(e){if(e.key==='Enter'){add(nm.value,5);nm.value=''}};
 document.getElementById('rs').onclick=function(){st.forEach(function(h){h.d=0});upd()};
 render();
+
+/* guided showcase */
+(function(){
+var box=document.getElementById('s2');if(!box)return;
+var cur=document.getElementById('s2cur'),L=document.getElementById('s2l'),inp=document.getElementById('s2i');
+var H=[],hist2=[58,76,42,88,66,52],run=0,timer;
+var U={'Drink water':'glasses','Read':'pages','Workout':'min','Meditate':'min','Walk':'k steps','Stretch':'min'};
+var STEP={'Drink water':1,'Read':5,'Workout':5,'Meditate':2,'Stretch':2};
+function sl(ms){return new Promise(function(r){timer=setTimeout(r,ms)})}
+function lab(n,t){document.getElementById('s2n').textContent=n;document.getElementById('s2t').textContent=t}
+function draw(){
+L.innerHTML=H.map(function(h){return'<div class="s2r" data-r="'+h.n+'"><b>'+h.n+'</b><span class="cnt">'+h.d+' / '+h.t+' '+h.u+'</span><div class="bar"><i style="width:'+Math.min(h.d/h.t,1)*100+'%"></i></div><div class="ctl"><button>−</button><button data-k="inc">+</button><span class="goal">Goal <button data-k="gu">›</button></span></div></div>'}).join('');
+var tot=0;H.forEach(function(h){tot+=Math.min(h.d/h.t,1)});
+var pc=H.length?Math.round(tot/H.length*100):0;
+document.getElementById('s2p').textContent=pc+'%';
+document.getElementById('s2rp').style.strokeDashoffset=515*(1-pc/100);
+var all=hist2.concat(pc),w=document.getElementById('s2w');
+if(!w.children.length)w.innerHTML=all.map(function(){return'<i></i>'}).join('');
+[].forEach.call(w.children,function(b,i){b.style.height=Math.max(all[i]*.7,4)+'px'})}
+function go(el){var a=box.getBoundingClientRect(),b=el.getBoundingClientRect();
+cur.style.opacity=1;cur.style.transform='translate('+(b.left-a.left+b.width/2-4)+'px,'+(b.top-a.top+b.height/2-4)+'px)'}
+function press(el){cur.classList.add('dn');el.classList.add('hot');
+cur.classList.remove('rip');void cur.offsetWidth;cur.classList.add('rip');
+return sl(160).then(function(){cur.classList.remove('dn');el.classList.remove('hot')})}
+function find(n){return H.filter(function(h){return h.n===n})[0]}
+function tap(sel,fn){var el=box.querySelector(sel);if(!el)return Promise.resolve();go(el);
+return sl(950).then(function(){return press(el)}).then(function(){fn&&fn();draw();return sl(300)})}
+function pick(n,t){return tap('.chip[data-n="'+n+'"]',function(){H.push({n:n,t:t,d:0,u:U[n]})})}
+function inc(n,k){var p=Promise.resolve();for(var i=0;i<k;i++)p=p.then(function(){return tap('[data-r="'+n+'"] [data-k="inc"]',function(){var h=find(n);h.d+=STEP[n]})});return p}
+function goal(n){return tap('[data-r="'+n+'"] [data-k="gu"]',function(){find(n).t+=STEP[n]})}
+function type(txt){var i=0;inp.classList.add('on');inp.textContent='';
+return new Promise(function(res){(function nx(){if(i>=txt.length){res();return}inp.textContent+=txt[i++];timer=setTimeout(nx,110)})()})}
+function seq(){var my=++run;function ok(f){return function(){return my===run?f():Promise.reject()}}
+H=[];draw();inp.classList.remove('on');inp.textContent='Add your own habit';cur.style.opacity=0;
+return sl(700).then(ok(function(){lab(1,'Pick from lots of habits');return pick('Drink water',4)}))
+.then(ok(function(){return pick('Read',20)}))
+.then(ok(function(){return pick('Workout',30)}))
+.then(ok(function(){return pick('Meditate',10)}))
+.then(ok(function(){lab(2,'Log progress with one tap');return inc('Drink water',4)}))
+.then(ok(function(){return inc('Read',2)}))
+.then(ok(function(){lab(3,'Make a goal lighter or heavier');return goal('Workout')}))
+.then(ok(function(){return inc('Workout',3)}))
+.then(ok(function(){lab(4,'Or add your own');go(inp);return sl(900)}))
+.then(ok(function(){return type('Stretch')}))
+.then(ok(function(){return tap('#s2a',function(){inp.classList.remove('on');inp.textContent='Add your own habit';H.push({n:'Stretch',t:10,d:0,u:'min'})})}))
+.then(ok(function(){return inc('Stretch',3)}))
+.then(ok(function(){lab(5,'Watch your day fill up');cur.style.opacity=0;return sl(3500)}))
+.then(ok(seq)).catch(function(){})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+H=[{n:'Drink water',t:4,d:4,u:'glasses'},{n:'Read',t:20,d:10,u:'pages'},{n:'Workout',t:35,d:15,u:'min'},{n:'Stretch',t:10,d:6,u:'min'}];draw();lab(5,'Watch your day fill up');return}
+draw();
+new IntersectionObserver(function(es){es.forEach(function(x){
+if(x.isIntersecting){seq()}else{run++;clearTimeout(timer)}})},{threshold:.35}).observe(box);
+})();
 
 /* faq */
 var faqs=[['Is Tidal free to try?','Yes. The demo above works right now, with no sign-up. Your habits stay in your own browser.'],['How do I set my own goals?','Pick a quick habit or type your own, then use the arrows next to Goal to raise or lower the daily target. It takes a few clicks.'],['What does the progress ring show?','It shows the average of all your habits today. Finish every goal and the ring closes completely.'],['Can I use it on my phone?','Yes. The layout adapts to any screen size.'],['Does the extension sync with the web app?','The extension shows the same habits and progress as the web app, so you can update a goal from either one.']];
