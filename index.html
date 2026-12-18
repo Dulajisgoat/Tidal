@@ -74,11 +74,103 @@ section{padding:80px 0}
 .pick h3{font-size:20px;margin-bottom:10px}
 .pick p{color:var(--mute)}
 
-.demo{display:grid;grid-template-columns:300px 1fr;gap:20px}
-@media(max-width:800px){.demo{grid-template-columns:1fr}}
+/* macOS window */
 .mac{position:relative;padding:44px 14px 14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
 .mac::before{content:"";position:absolute;top:0;left:0;right:0;height:38px;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--card)}
 .mac::after{content:"";position:absolute;top:13px;left:16px;width:12px;height:12px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 0 #febc2e,36px 0 0 #28c840}
+
+/* animated cursor walkthrough (pure CSS) */
+.show{max-width:640px;margin:0 auto 44px;--ps:paused}
+.show.on{--ps:running}
+.stage{position:relative;height:300px;overflow:hidden}
+.stage .chips{position:absolute;left:16px;top:16px;margin:0;flex-wrap:nowrap}
+.stage .chip{pointer-events:none;white-space:nowrap}
+.stage .chip.hit{animation:chiphit 14s infinite}
+.stage .row{position:absolute;left:16px;right:16px;top:74px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);animation:showrow 14s infinite}
+.stage .rh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.stage .rh b{flex:1;font-weight:600}
+.stage .cnt{position:relative;width:112px;height:22px;font-size:14px;color:var(--mute)}
+.stage .cnt span{position:absolute;right:0;top:0;white-space:nowrap}
+.stage .pm{display:flex;gap:6px}
+.stage .pm i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);font:600 16px "DM Sans";font-style:normal;color:var(--ink)}
+.stage .pm i.plus{animation:plushit 14s infinite}
+.stage .bar i.fill{width:100%;transition:none;animation:fillbar 14s infinite}
+.stage .sum{position:absolute;left:16px;right:16px;top:166px;display:flex;align-items:center;gap:16px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.stage .rp{position:relative;width:76px;height:76px;flex:none}
+.stage .rp svg{display:block;transform:rotate(-90deg)}
+.stage .rp circle{fill:none;stroke-width:8;stroke-linecap:round}
+.stage .rg{stroke:var(--g);stroke-dasharray:189;stroke-dashoffset:0;animation:ringfill 14s infinite}
+.stage .rp span{position:absolute;inset:0;display:grid;place-content:center;font:700 16px Sora}
+.stage .st b{display:block;font:600 17px Sora}
+.stage .s{position:relative;display:block;height:22px;min-width:170px;color:var(--mute);font-size:14px}
+.stage .s span{position:absolute;left:0;top:0;white-space:nowrap}
+.stage .c0{opacity:0;animation:c0 14s infinite}
+.stage .c1{opacity:0;animation:c1 14s infinite}
+.stage .c2{opacity:0;animation:c2 14s infinite}
+.stage .c3{opacity:1;animation:c3 14s infinite}
+.stage .st0{opacity:0;animation:st0 14s infinite}
+.stage .st1{opacity:1;animation:st1 14s infinite}
+.cursor{position:absolute;left:80%;top:86%;z-index:5;width:20px;height:28px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));animation:cur 14s infinite cubic-bezier(.45,0,.2,1)}
+.cursor::before{content:"";position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 100%,28% 74%,48% 100%,64% 92%,45% 66%,92% 66%);transform-origin:0 0;animation:press 14s infinite}
+.cursor::after{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border:2px solid var(--g);border-radius:50%;opacity:0;animation:rip 14s infinite}
+.show .stage *,.show .stage *::before,.show .stage *::after{animation-play-state:var(--ps)!important}
+.cap{text-align:center;color:var(--mute);font-size:14px;margin:-28px auto 40px;max-width:46ch}
+
+@keyframes cur{
+0%{left:80%;top:86%;opacity:0}
+4%{left:80%;top:86%;opacity:1}
+11%,15%{left:60px;top:34px;opacity:1}
+25%,43.5%{left:calc(100% - 45px);top:101px;opacity:1}
+53%,82%{left:72px;top:212px;opacity:1}
+94%{left:80%;top:86%;opacity:1}
+99%,100%{left:80%;top:86%;opacity:0}
+}
+@keyframes press{
+0%,13%,15.5%,27%,29.5%,34%,36.5%,41%,43.5%,100%{transform:scale(1)}
+14%,28%,35%,42%{transform:scale(.8)}
+}
+@keyframes rip{
+0%,13.9%,17.6%,27.9%,31.1%,34.9%,38.1%,41.9%,45.1%,100%{opacity:0;transform:scale(.3)}
+14%,28%,35%,42%{opacity:.9;transform:scale(.3)}
+17.5%,31%,38%,45%{opacity:0;transform:scale(1.6)}
+}
+@keyframes chiphit{
+0%,13%,19%,100%{background:transparent;color:var(--ink);transform:none}
+14.5%{background:var(--g);color:var(--btnink);transform:scale(.94)}
+}
+@keyframes showrow{
+0%,14%{opacity:0;transform:translateY(10px) scale(.96)}
+17%,92%{opacity:1;transform:none}
+96%,100%{opacity:0;transform:translateY(10px) scale(.96)}
+}
+@keyframes plushit{
+0%,27%,31%,34%,38%,41%,45%,100%{background:transparent;color:var(--ink);transform:none}
+28.5%,35.5%,42.5%{background:var(--g);color:var(--btnink);transform:scale(.9)}
+}
+@keyframes fillbar{
+0%,27.9%{width:0}
+30%,34.9%{width:33%}
+37%,41.9%{width:66%}
+44%,97%{width:100%}
+97.1%,100%{width:0}
+}
+@keyframes ringfill{
+0%,27.9%{stroke-dashoffset:189}
+30%,34.9%{stroke-dashoffset:126}
+37%,41.9%{stroke-dashoffset:63}
+44%,97%{stroke-dashoffset:0}
+97.1%,100%{stroke-dashoffset:189}
+}
+@keyframes c0{0%,27.9%{opacity:1}28%,97%{opacity:0}97.1%,100%{opacity:1}}
+@keyframes c1{0%,27.9%{opacity:0}28%,34.9%{opacity:1}35%,100%{opacity:0}}
+@keyframes c2{0%,34.9%{opacity:0}35%,41.9%{opacity:1}42%,100%{opacity:0}}
+@keyframes c3{0%,41.9%{opacity:0}42%,97%{opacity:1}97.1%,100%{opacity:0}}
+@keyframes st0{0%,43.9%{opacity:1}44%,97%{opacity:0}97.1%,100%{opacity:1}}
+@keyframes st1{0%,43.9%{opacity:0}44%,97%{opacity:1}97.1%,100%{opacity:0}}
+
+/* live demo */
+.demo{display:grid;grid-template-columns:300px 1fr;gap:20px}
+@media(max-width:800px){.demo{grid-template-columns:1fr}}
 .today{text-align:center}
 .ringw{position:relative;width:200px;height:200px;margin:6px auto 16px}
 .ringw svg{transform:rotate(-90deg)}
@@ -142,7 +234,7 @@ section{padding:80px 0}
 .a>div{overflow:hidden}
 .a p{padding:0 24px 22px;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.in,.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.in,.rv{opacity:1;transform:none}.cursor{display:none}}
 </style>
 </head>
 <body>
@@ -163,6 +255,26 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:30px 0 50px}
 
 <section id="how"><div class="wrap">
 <div class="sh rv"><h2>How it works</h2><p>Three steps, a few seconds each.</p></div>
+
+<div class="show mac rv" aria-hidden="true">
+<div class="stage">
+<div class="chips"><span class="chip hit">+ Drink water</span><span class="chip">+ Walk</span></div>
+<div class="row">
+<div class="rh"><b>Drink water</b>
+<span class="cnt"><span class="c0">0 / 3 glasses</span><span class="c1">1 / 3 glasses</span><span class="c2">2 / 3 glasses</span><span class="c3">3 / 3 glasses</span></span>
+<span class="pm"><i>−</i><i class="plus">+</i></span></div>
+<div class="bar"><i class="fill"></i></div>
+</div>
+<div class="sum">
+<div class="rp"><svg viewBox="0 0 76 76" width="76" height="76"><circle class="rt" cx="38" cy="38" r="30"/><circle class="rg" cx="38" cy="38" r="30"/></svg>
+<span class="c0">0%</span><span class="c1">33%</span><span class="c2">67%</span><span class="c3">100%</span></div>
+<div class="st"><b>Today</b><span class="s"><span class="st0">Nothing finished yet</span><span class="st1">Goal reached</span></span></div>
+</div>
+<div class="cursor"></div>
+</div>
+</div>
+<p class="cap">Add a habit, tap +, and watch your day fill up.</p>
+
 <div class="deck steps rv">
 <div class="card pick" tabindex="0"><span class="n">01</span><h3>Pick your habits</h3><p>Choose a quick preset or type your own, then set a daily goal for each one.</p></div>
 <div class="card pick" tabindex="0"><span class="n">02</span><h3>Log as you go</h3><p>Tap + when you finish a glass of water or a page. Your progress ring updates straight away.</p></div>
