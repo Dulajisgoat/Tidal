@@ -4,4 +4,4 @@ _________
 Small Habits, Steady waves. 
 __________________
 
-This web is a Habit Tracker and shows how the extension that I am going to build works. 
+This web is a Habit Tracker and it is minimal and the user can operate the product with just a few clicks :) 
